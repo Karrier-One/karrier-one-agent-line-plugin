@@ -1,0 +1,23 @@
+{
+  "name": "karrier-one-agent-line",
+  "version": "0.7.0",
+  "description": "Preview and place approved AI phone calls, send approved SMS, read balances and request owner-approved USDC payments through Karrier One Agent Line.",
+  "author": {
+    "name": "Karrier One"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Karrier One Agent Line",
+    "shortDescription": "Let agents safely place Karrier One phone calls.",
+    "longDescription": "Preview, explicitly confirm, monitor, and inspect structured outcomes for outbound phone calls through the Karrier One Agent Line MCP gateway.",
+    "developerName": "Karrier One",
+    "category": "Productivity",
+    "capabilities": ["mcp", "voice", "phone-calls"],
+    "defaultPrompt": [
+      "Preview a phone call for me.",
+      "Show me my recent Agent Line calls.",
+      "Check the status of my active call."
+    ]
+  },
+  "mcpServers": "./.codex.mcp.json"
+}

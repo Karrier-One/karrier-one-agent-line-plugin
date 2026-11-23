@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "karrier-one-agent-line": {
+      "type": "http",
+      "url": "https://voice-api-1.karrier.one/agent-line/mcp",
+      "bearer_token_env_var": "AGENT_LINE_API_KEY"
+    }
+  }
+}

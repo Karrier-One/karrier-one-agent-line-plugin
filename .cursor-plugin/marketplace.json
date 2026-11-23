@@ -1,0 +1,16 @@
+{
+  "name": "karrier-one",
+  "owner": {
+    "name": "Karrier One"
+  },
+  "metadata": {
+    "description": "Karrier One plugins for AI agents."
+  },
+  "plugins": [
+    {
+      "name": "karrier-one-agent-line",
+      "source": "./plugins/karrier-one-agent-line",
+      "description": "Preview and place approved AI phone calls, send approved SMS, read balances and request owner-approved USDC payments through Karrier One Agent Line."
+    }
+  ]
+}
