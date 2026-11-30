@@ -10,7 +10,7 @@
     {
       "name": "karrier-one-agent-line",
       "source": "./plugins/karrier-one-agent-line",
-      "description": "Preview and place approved AI phone calls, send approved SMS, read balances and request owner-approved USDC payments through Karrier One Agent Line."
+      "description": "Preview and place approved AI phone calls, send approved SMS, read balances, and manage your AI receptionist, bookings and daily briefing through Karrier One Agent Line."
     }
   ]
 }

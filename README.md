@@ -6,14 +6,14 @@ Grok Bot, Claude Code or Codex can:
 - prepare outbound AI phone calls and SMS, which go out only after you approve each one;
 - read call outcomes, conversations, prepaid balances and usage;
 - read, and on request change, a line's settings, including its AI receptionist, bookings and daily briefing;
-- request USDC payments that the account owner reviews and signs in Karrier One, when the connection allows it.
 
 Agent Line is available by invitation. You need a Karrier One account with an Agent Line number. Signup and numbers
 are not self-serve.
 
 The plugin contains no code that runs on your machine and no keys. The tools come from the Karrier One server at
-`https://voice-api-1.karrier.one/agent-line/mcp`. Each person signs in with their own Karrier One account and sees
-only that account's numbers.
+`https://voice-api-1.karrier.one/agent-line/mcp/directory`. Each person signs in with their own Karrier One account and sees
+only that account's numbers. This is the public endpoint: it serves the call, SMS, usage, line-setting, receptionist and
+briefing tools. Number orders, payments and owner-number verification are not part of it.
 
 ## Cursor and Grok Bot
 
@@ -36,9 +36,7 @@ claude plugin install karrier-one-agent-line@karrier-one
 
 Then run `/mcp`, choose `karrier-one-agent-line` and sign in with your Karrier One account.
 
-- Commands: `/karrier-one-agent-line:call <number> <goal>`, `/karrier-one-agent-line:status`, and
-  `/karrier-one-agent-line:pay <recipient> <amount> [testnet|mainnet]`. A payment is a request that the account
-  owner approves and signs in Karrier One. It uses Testnet unless you say mainnet.
+- Commands: `/karrier-one-agent-line:call <number> <goal>` and `/karrier-one-agent-line:status`.
 - Update: `claude plugin marketplace update karrier-one`, then
   `claude plugin update karrier-one-agent-line@karrier-one`, then restart Claude Code.
 
@@ -60,16 +58,13 @@ For unattended agents or CI, create a key in the dashboard under Billing → Dev
 you need. Keep it in the `AGENT_LINE_API_KEY` environment variable, never in a file or a chat. In Claude Code:
 
 ```bash
-claude mcp add-json --scope user karrier-one-agent-line-key '{"type":"http","url":"https://voice-api-1.karrier.one/agent-line/mcp","headers":{"Authorization":"Bearer ${AGENT_LINE_API_KEY}"}}'
+claude mcp add-json --scope user karrier-one-agent-line-key '{"type":"http","url":"https://voice-api-1.karrier.one/agent-line/mcp/directory","headers":{"Authorization":"Bearer ${AGENT_LINE_API_KEY}"}}'
 ```
-
-Payment requests are not available through API keys.
 
 ## Safety
 
 - **Every call and SMS is a preview first.** The agent shows it to you and confirms only after you approve that
   exact preview.
-- **Payment requests move no money.** The account owner reviews and signs each one in Karrier One.
 - **The server enforces the limits,** whatever the agent does: permissions, spending caps, concurrent calls, line and
   destination restrictions, and SMS opt-outs.
 - **No emergency calls.** The agent is told never to place them, and to tell the person to dial the emergency number
@@ -89,7 +84,7 @@ plugins/karrier-one-agent-line/
   mcp.json                                     Cursor connection (sign-in)
   assets/logo.svg                              logo
   skills/agent-line/SKILL.md                   instructions shared by every app
-  commands/                                    call, status and pay commands
+  commands/                                    call and status commands
 ```
 
 ## Support and policies
