@@ -5,15 +5,17 @@ Grok Bot, Claude Code or Codex can:
 
 - prepare outbound AI phone calls and SMS, which go out only after you approve each one;
 - read call outcomes, conversations, prepaid balances and usage;
-- read, and on request change, a line's settings, including its AI receptionist, bookings and daily briefing;
+- read a line's settings and what its AI receptionist handled: bookings, messages callers left and the daily briefing.
 
 Agent Line is available by invitation. You need a Karrier One account with an Agent Line number. Signup and numbers
 are not self-serve.
 
 The plugin contains no code that runs on your machine and no keys. The tools come from the Karrier One server at
 `https://voice-api-1.karrier.one/agent-line/mcp/directory`. Each person signs in with their own Karrier One account and sees
-only that account's numbers. This is the public endpoint: it serves the call, SMS, usage, line-setting, receptionist and
-briefing tools. Number orders, payments and owner-number verification are not part of it.
+only that account's numbers. This is the public endpoint: its 22 tools place approved calls and SMS, read usage and
+balances, and read line settings and the receptionist's bookings, messages and briefing. Changing a line's settings
+(the AI receptionist, recording, app ring, bookings, the briefing), number orders, payments and owner-number
+verification are not part of it; for those, contact Karrier One.
 
 ## Cursor and Grok Bot
 
@@ -47,8 +49,8 @@ the `AGENT_LINE_API_KEY` environment variable (see [API keys](#api-keys)).
 
 ## After you connect
 
-A connection made by signing in starts with **$0 spending limits and no concurrent calls**, so calls and SMS are
-refused until you set its limits. Reads work straight away. In the Karrier One dashboard, open Billing → Agent
+A connection made by signing in starts with **$0 spending limits**, so calls and SMS are refused until you set its
+limits. Reads work straight away. In the Karrier One dashboard, open Billing → Agent
 connections, choose the connection and set its daily, monthly and per-request limits and its concurrent calls. You
 can also restrict it to particular lines or destinations, or remove it there at any time.
 
