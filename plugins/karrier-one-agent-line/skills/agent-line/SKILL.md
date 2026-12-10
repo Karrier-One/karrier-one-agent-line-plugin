@@ -236,9 +236,15 @@ it is verified, alerts and the owner menu stay off; tell your human to contact K
 ### The daily briefing and owner menu
 
 When the owner calls their own line from the verified owner number, they hear a keypad menu instead of the
-receptionist: the day's news, today's appointments and messages, and actions they ask for by voice (calendar changes,
-a call placed for them, or a payment request they then approve).
+receptionist: the day's news, today's appointments and messages, and actions they ask for by voice: calendar changes,
+a call placed for them, or a request for a USDC transfer.
 
+- **Payments: only a request for a USDC transfer, nothing else.** On the owner's spoken instruction, the menu can
+  create a request for a USDC transfer on Sui mainnet (real funds): at most 100 USDC, to a
+  Karrier One user, a saved payee or a US or Canadian phone number, with at most 3 per call and 10 per line a day.
+  The request moves no money and signs nothing. The owner reviews it and signs the transfer themselves in the
+  Karrier One app; an unsigned request expires after 30 minutes. This connection has no payment tools and
+  cannot create, approve or sign these requests.
 - `get_briefing` with `{ "numberId": "<id>" }` reads whether the menu is on, the news topics, the daily build time and
   today's stories with their sources. The stories are written by AI from a web search; say so when you read them out.
 - **There is no PIN.** The menu trusts caller ID alone, so anyone who fakes the owner's number reaches it.
