@@ -5,7 +5,9 @@ Grok Bot, Claude Code or Codex can:
 
 - prepare outbound AI phone calls and SMS, which go out only after you approve each one;
 - read call outcomes, conversations, prepaid balances and usage;
-- read a line's settings and what its AI receptionist handled: bookings, messages callers left and the daily briefing.
+- read a line's settings and what its AI receptionist handled: bookings, messages callers left and the daily briefing;
+- for accounts enrolled in Karrier One agent payments, ask you to approve a USDC transfer on the Sui Testnet, which
+  you sign or decline yourself in Karrier One.
 
 Agent Line is available by invitation. You need a Karrier One account with an Agent Line number. Signup and numbers
 are not self-serve.
@@ -13,9 +15,18 @@ are not self-serve.
 The plugin contains no code that runs on your machine and no keys. The tools come from the Karrier One server at
 `https://voice-api-1.karrier.one/agent-line/mcp/directory`. Each person signs in with their own Karrier One account and sees
 only that account's numbers. This is the public endpoint: its 22 tools place approved calls and SMS, read usage and
-balances, and read line settings and the receptionist's bookings, messages and briefing. Changing a line's settings
-(the AI receptionist, recording, app ring, bookings, the briefing), number orders, payments and owner-number
-verification are not part of it; for those, contact Karrier One.
+balances, and read line settings and the receptionist's bookings, messages and briefing.
+
+Accounts enrolled in Karrier One agent payments also get two payment tools when they tick the payment permissions:
+`request_payment_approval` asks the account owner to approve a transfer of USDC (a US-dollar stablecoin) on the Sui
+Testnet, at most 25 USDC, to a Karrier One user, phone number or payee code, and `get_payment_status` reads it. The
+plugin moves no funds and holds no keys: the owner reviews the request in Karrier One under Agent payments and signs it
+with their own wallet or declines it, and an unsigned request expires within 24 hours. Testnet USDC has no monetary
+value; a signed transfer cannot be reversed.
+
+Changing a line's settings (the AI receptionist, recording, app ring, bookings, the briefing), number orders, Sui
+mainnet payments, payments to wallet addresses and owner-number verification are not part of it; for those, contact
+Karrier One.
 
 ## Cursor and Grok Bot
 
